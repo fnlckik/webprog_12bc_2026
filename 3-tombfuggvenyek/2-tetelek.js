@@ -5,6 +5,15 @@ function square(e) {
     return e * e;
 }
 
+// Function expression (anoním függvény)
+const s = function (e) {
+    return e * e;
+}
+
+// arrow function
+const squareSum = (x, y) => x*x + y*y;
+const s2 = e => e*e;
+
 function isNegative(e) {
     return e < 0;
 }
@@ -15,32 +24,33 @@ function isNegative(e) {
 // 2015 - ES6
 
 // 1. Másolás - Adjuk meg a számok négyzeteit!
-const squares = [];
+// const squares = x.map(square);
+const squares = x.map(e => e*e); // Select
 console.log("Négyzetek:", squares);
 
 // 2. Kiválogatás - Adjuk meg a negatív elemeket!
-const negatives = [];
+const negatives = x.filter(e => e < 0); // Where
 console.log("Negatívak:", negatives);
 
-// 3. Megszámolás - Negatívak száma
-const negativeCount = "";
-console.log("Negatívak száma:", negativeCount);
+// 3. Megszámolás - A 6-os számok száma!
+const negativeCount = x.filter(e => e === 6).length; // Count
+console.log("A 6-os elemek száma:", negativeCount);
 
 // 4. Eldöntés - Van-e páros?
-const anyEven = "";
+const anyEven = x.some(e => e % 2 === 0); // Any
 console.log("Van-e páros:", anyEven);
 
 // 5. Eldöntés (optimista) - Mindegyik páros?
-const allEven = "";
+const allEven = x.every(e => e % 2 === 0); // All
 console.log("Mindegyik páros:", allEven);
 
 // 6. Keresés
 // a) Hol van az első negatív? Ha nincs, akkor a -1 helyen van.
 // b) Mennyi az értéke? Ha nincs, akkor undefined.
-const firstNegative = "";
-const firstNegativeIndex = "";
-const lastNegative = ""; // !!! 2022 !!!
-const lastNegativeIndex = "";
+const firstNegative = x.find(e => e < 0); // First
+const firstNegativeIndex = x.findIndex(e => e < 0);
+const lastNegative = x.findLast(e => e < 0); // !!! 2022 !!!
+const lastNegativeIndex = x.findLastIndex(e => e < 0);
 console.log("Első negatív (hely, érték):", firstNegativeIndex, firstNegative);
 console.log("Utolsó negatív (hely, érték):", lastNegativeIndex, lastNegative);
 
