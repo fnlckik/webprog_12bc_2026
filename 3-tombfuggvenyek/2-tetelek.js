@@ -110,21 +110,33 @@ const maxIndex = x.indexOf(maxValue); // adott értékű elemet keresünk
 const maxIndex2 = x.findLastIndex(e => e === maxValue); // findLastIndexOf
 console.log("Maximum (első, utolsó, érték):", maxIndex, maxIndex2, maxValue);
 
-// const product = 
-// console.log("Elemek szorzata:", );
-
+const product = x.reduce((p, e) => p * e, 1);
+console.log("Elemek szorzata:", product);
 
 // ------------------------------------------------------
 // Kiterjesztés (indexek)
 // 10. Kiválogatás - Minden második elemet (páros indexűeket)
-const evenPositions = [];
+const evenPositions = x.filter((_, i) => i % 2 === 0);
 console.log("Páros sorszámúak:", evenPositions);
 
-// 11. Keresés - Adjuk meg az elsőt, aminek az értéke nagyobb az indexénél
-const firstBig = "";
+// 11. Keresés - Adjuk meg az elsőt, aminek az értéke kisebb az indexénél
+const firstBig = x.find((e, i) => e < i);
 console.log("Értéke nagyobb, mint az indexe:", firstBig);
 
 // 12. Írjuk ki a sorszámokat és az értékeket egymás mellé!
+let i = 0;
 for (const e of x) {
-    //console.log(`${e}`);
+    console.log(`Index: ${i}, Érték: ${e}`);
+    i++;
 }
+console.log();
+
+x.forEach((e, i) => {
+    console.log(`Index: ${i}, Érték: ${e}`);
+});
+
+// 13. Adjuk meg az elemeket! (Mindegyiket csak egyszer!)
+console.log(x);
+// Kiválogatjuk azokat az elemeket, amelyeknek ez az első előfordulása! (distinct)
+const unique = x.filter((e, i) => x.indexOf(e) === i);
+console.log("13. Egyedi elemek:", unique);
