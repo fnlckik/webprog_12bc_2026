@@ -58,31 +58,60 @@ console.log("Utolsó negatív (hely, érték):", lastNegativeIndex, lastNegative
 
 // ------------------------------------------------------
 // 7. Rendezzük az elemeket növekvő sorrendbe:
-const sorted = []; // !!! 2023 !!!
+const sorted = x.toSorted((a, b) => a - b); // !!! 2023 !!!
 console.log("Növekvő sorrend:", sorted);
 
+function comparer(a, b) {
+    if (a < b) return -100; // balra van az "a"
+    if (a === b) return 0; // egyformák
+    if (a > b) return 105; // jobbra van az "a"
+}
+
+// comparer(11, 101) -
+// comparer(101, 101) 0
+// comparer(101, 11) +
+function comp(a, b) {
+    return a - b;
+}
 // Comparer function: (a, b)-ről képez le -1, 0, 1 elemekre
+// => - (balra), 0 (egyforma), + (jobbra)
 // -1, ha a < b
 // 0, ha a === b
 // 1, ha a > b
-const evensFirst = [];
-console.log("Párosak előre sorrend:", evensFirst);
 
+// const evensFirst = x.toSorted(compare);
+// Lőrinc magic
+const evensFirst = x.toSorted((a, b) => Math.abs(a % 2) - Math.abs(b % 2) || a - b);
+console.log("Párosak előre sorrend (Lőrinc magic):", evensFirst);
+const evens = x.filter(e => e % 2 === 0).toSorted((a, b) => a - b);
+const odds = x.filter(e => e % 2 !== 0).toSorted((a, b) => a - b);
+const evensOdds = [...evens, ...odds];
+console.log("Párosak, páratlanok:", evensOdds);
+
+function compare(a, b) {
+    if (a % 2 === 0 && b % 2 !== 0) return -1;
+    if (a % 2 !== 0 && b % 2 === 0) return 1;
+    return a - b;
+}
 
 
 // ------------------------------------------------------
 // 8. Összegzés - Mennyi az elemek összege?
-const sum = "";
+const sum = x.reduce((s, e) => s + e, 0);
 console.log("Összeg:", sum);
 
 // 9. Maximum kiválasztás
 // a) Mennyi a legnagyobb elem?
 // b) Hol van a legnagyobb?
-const maxValue = "";
-const maxIndex = "";
-const maxIndex2 = "";
+// const maxValue = x.reduce((m, e) => Math.max(m, e), -Infinity);
+const maxValue = x.reduce((m, e) => e > m ? e : m, -Infinity); // x[0]
+// const maxIndex = x.findIndex(e => e === maxValue);
+const maxIndex = x.indexOf(maxValue); // adott értékű elemet keresünk
+const maxIndex2 = x.findLastIndex(e => e === maxValue); // findLastIndexOf
 console.log("Maximum (első, utolsó, érték):", maxIndex, maxIndex2, maxValue);
 
+// const product = 
+// console.log("Elemek szorzata:", );
 
 
 // ------------------------------------------------------
