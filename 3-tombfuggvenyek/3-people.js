@@ -15,3 +15,22 @@ const people = [
 
 // F1
 console.log("F1:", people.find(p => p.age < 20));
+
+// F2 - Hány 40 év alatti ember van?
+const count = people.filter(e => e.age < 40).length;
+console.log("Ennyi 40 év alatti ember van:", count);
+
+// F3 - Igaz-e, hogy nincs olyan ember, akinek a neve 6 karakternél hosszabb?
+// Igaz-e, hogy minden ember a neve legfeljebb 6 karakter.
+// const vanE = people.some(e => e.name > 6);
+// console.log("Igaz-e:", !vanE);
+console.log("F3:", people.every(p => p.name.length <= 6));
+
+// F4 - Rendezd az embereket életkor szerint növekvő sorrendbe!
+const novekvoSorrend = people.toSorted((e, f) => e.age - f.age);
+console.log("Növekvő sorrend:", novekvoSorrend);
+
+// F5 - Mennyi az átlagos életkor?
+const atlag = people.reduce((s, e) => s + e.age, 0) / people.length;
+console.log("Az átlag életkor:", atlag.toFixed(2));
+
