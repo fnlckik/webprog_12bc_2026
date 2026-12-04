@@ -31,6 +31,20 @@ const novekvoSorrend = people.toSorted((e, f) => e.age - f.age);
 console.log("Növekvő sorrend:", novekvoSorrend);
 
 // F5 - Mennyi az átlagos életkor?
-const atlag = people.reduce((s, e) => s + e.age, 0) / people.length;
+const atlag = people.reduce((s, p) => s + p.age, 0) / people.length;
 console.log("Az átlag életkor:", atlag.toFixed(2));
 
+// F6
+// filter <=> Where
+// map <=> Select
+console.log("F6:", people.filter(p => p.age > atlag).map(p => p.name));
+// people.filter(p => p.age > atlag).map(p => p.name).forEach(e => console.log(e));
+
+// F7
+console.log("F7:", people.findLast(p => p.name[0] === 'J').name);
+
+// Kitekintés (2 éves feladat)
+console.log("Thanos megszerezte az idő követ:", people.map(p => ({"name": p.name, "age": p.age + 2})));
+
+// F8
+console.log("F8:", people.reduce((m, p) => p.age > m.age ? p : m, people[0]));
