@@ -48,3 +48,12 @@ console.log("Thanos megszerezte az idő követ:", people.map(p => ({"name": p.na
 
 // F8
 console.log("F8:", people.reduce((m, p) => p.age > m.age ? p : m, people[0]));
+
+// F9
+// console.log("F9:", people.filter(p => people.filter(e => e.age === p.age).length >= 2));
+// console.log("F9:", people.filter(p => people.filter(e => e !== p).some(e => e.age === p.age)));
+console.log("F9:", people.filter(p => people.some(e => e !== p && e.age === p.age)));
+
+// F10
+console.log("F10:", people.filter(p => p.name.toLowerCase().includes("a")).map(p => p.name));
+// console.log("F10:", people.filter(p => p.name.toLowerCase().split("").some(c => c === 'a')).map(p => p.name));
