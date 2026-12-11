@@ -65,3 +65,5 @@ function cf(g1, g2) {
 }
 console.log("F9:", games.toSorted(cf).map(g => ({title: g.title, price: g.price})));
 // console.log("F9:", games.toSorted((g1, g2) => g2.multiplayer - g1.multiplayer));
+
+console.log("F10:", games.map((g, i) => ({title: g.title, multibefore: games.filter((g2, j) => j < i && g2.multiplayer).length})));
